@@ -4,9 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Usuario;
 use Illuminate\Http\Request;
+use App\Http\Requests\UsuarioRequest;
+use App\Models\Rol;
+use App\Services\UsuarioService;
 
 class UsuarioController extends Controller
 {
+    public function __construct(private UsuarioService $usuarios)
+    {
+    }
     /**
      * Display a listing of the resource.
      */
@@ -23,15 +29,19 @@ class UsuarioController extends Controller
      */
     public function create()
     {
-        //
+        $roles = Rol::orderBy('nombre')->get();
+
+        return view('usuarios.create', compact('roles'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(UsuarioRequest $request)
     {
-        //
+        $this->usuarios->crear($request->validated());
+
+        return redirect()->route('usuarios.index')->with('exito', 'Usuario creado.');
     }
 
     /**
