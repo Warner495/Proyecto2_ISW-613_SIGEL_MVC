@@ -20,3 +20,6 @@ button[type=submit] { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #1
 .tabla th, .tabla td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; }
 .tabla th { background: #eef1f5; }
 .barra .enlace { color: #fff; text-decoration: none; }
+.formulario { max-width: 520px; }
+.error-campo { display: block; color: #b42318; font-size: .875rem; margin-top: .25rem; }
+small { color: #666; }
