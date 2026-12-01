@@ -21,8 +21,9 @@ class UsuarioRequest extends FormRequest
             // Al editar, ignora el correo del propio usuario
             'correo' => ['required', 'email', 'max:150', Rule::unique('usuarios', 'correo')->ignore($this->route('usuario'))],
             'rol_id' => ['required', 'exists:roles,id'],
-            // Obligatoria solo al crear y si no es profesor
-            'password' => [Rule::requiredIf(fn () => $this->isMethod('post') && ! $this->esProfesor()), 'nullable', 'string', 'min:8', 'confirmed'],
+            // Obligatoria si no es profesor y se está creando, o si aun el usuario no tiene contraseña
+            'password' => [Rule::requiredIf(fn () => ! $this->esProfesor() && ($this->isMethod('post') || $this->route('usuario')?->password_hash === null)), 'nullable', 'string', 'min:8', 'confirmed'],
+            'activo' => ['boolean'],
         ];
     }
 
