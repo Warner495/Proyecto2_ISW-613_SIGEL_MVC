@@ -14,3 +14,9 @@ button[type=submit] { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #1
 .alerta { padding: .75rem 1rem; border-radius: 4px; margin-bottom: 1rem; }
 .alerta.exito { background: #e3f4e6; color: #1e6b2e; }
 .alerta.error { background: #fbe4e4; color: #8a1f1f; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; }
+.boton { background: #1f3a5f; color: #fff; padding: .5rem 1rem; border-radius: 4px; text-decoration: none; }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; margin: 1rem 0; }
+.tabla th, .tabla td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+.tabla th { background: #eef1f5; }
+.barra .enlace { color: #fff; text-decoration: none; }
