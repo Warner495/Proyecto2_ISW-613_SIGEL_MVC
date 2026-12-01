@@ -46,6 +46,20 @@ class UsuarioService
         return $usuario;
     }
 
+    public function eliminar(Usuario $usuario): void
+    {
+        if ($usuario->is(Auth::user())) {
+            throw ValidationException::withMessages(['usuario' => 'No puede eliminarse a sí mismo.']);
+        }
+
+        // Igual que en el Proyecto 1: no se elimina un profesor con préstamos activos
+        if ($usuario->prestamos()->activos()->exists()) {
+            throw ValidationException::withMessages(['usuario' => 'El usuario tiene préstamos activos.']);
+        }
+
+        $usuario->delete(); // SoftDeletes: solo llena eliminado_en
+    }
+
     // Los profesores no ingresan, nunca tienen contraseña
     private function esProfesor(int|string $rolId): bool
     {

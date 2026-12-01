@@ -75,8 +75,10 @@ class UsuarioController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Usuario $usuario)
     {
-        //
+        $this->usuarios->eliminar($usuario);
+
+        return redirect()->route('usuarios.index')->with('exito', 'Usuario eliminado.');
     }
 }
