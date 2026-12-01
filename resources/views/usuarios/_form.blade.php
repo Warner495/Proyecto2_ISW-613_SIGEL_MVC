@@ -17,8 +17,15 @@
 
 <label for="password">Contraseña</label>
 <input type="password" id="password" name="password" autocomplete="new-password">
-<small>No aplica para profesores.</small>
+<small>No aplica para profesores.@isset($usuario) Déjela vacía para mantener la actual.@endisset</small>
 @error('password') <span class="error-campo">{{ $message }}</span> @enderror
 
 <label for="password_confirmation">Confirmar contraseña</label>
 <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password">
+
+@isset($usuario)
+    <label class="check">
+        <input type="hidden" name="activo" value="0">
+        <input type="checkbox" name="activo" value="1" @checked(old('activo', $usuario->activo))> Activo
+    </label>
+@endisset

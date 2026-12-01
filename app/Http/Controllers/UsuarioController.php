@@ -55,17 +55,21 @@ class UsuarioController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Usuario $usuario)
     {
-        //
+        $roles = Rol::orderBy('nombre')->get();
+
+        return view('usuarios.edit', compact('usuario', 'roles'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UsuarioRequest $request, Usuario $usuario)
     {
-        //
+        $this->usuarios->actualizar($usuario, $request->validated());
+
+        return redirect()->route('usuarios.index')->with('exito', 'Usuario actualizado.');
     }
 
     /**

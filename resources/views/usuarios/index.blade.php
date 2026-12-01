@@ -15,6 +15,7 @@
                 <th>Correo</th>
                 <th>Rol</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -24,9 +25,10 @@
                     <td>{{ $usuario->correo }}</td>
                     <td>{{ $usuario->rol->nombre }}</td>
                     <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
+                    <td><a href="{{ route('usuarios.edit', $usuario) }}">Editar</a></td>
                 </tr>
             @empty
-                <tr><td colspan="4">No hay usuarios registrados.</td></tr>
+                <tr><td colspan="5">No hay usuarios registrados.</td></tr>
             @endforelse
         </tbody>
     </table>
