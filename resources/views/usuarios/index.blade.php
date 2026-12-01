@@ -8,6 +8,10 @@
         <a href="{{ route('usuarios.create') }}" class="boton">Nuevo usuario</a>
     </div>
 
+    @if ($errors->any())
+        <div class="alerta error">{{ $errors->first() }}</div>
+    @endif
+
     <table class="tabla">
         <thead>
             <tr>
@@ -25,7 +29,18 @@
                     <td>{{ $usuario->correo }}</td>
                     <td>{{ $usuario->rol->nombre }}</td>
                     <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
-                    <td><a href="{{ route('usuarios.edit', $usuario) }}">Editar</a></td>
+                    <td class="acciones">
+                    <a href="{{ route('usuarios.edit', $usuario) }}">Editar</a>
+
+                    {{-- El admin no ve el botón para eliminarse a sí mismo; el servicio igual lo impide --}}
+                    @unless ($usuario->is(auth()->user()))
+                        <form method="POST" action="{{ route('usuarios.destroy', $usuario) }}" data-confirmar="¿Eliminar a {{ $usuario->nombre }}?">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="enlace-peligro">Eliminar</button>
+                        </form>
+                    @endunless
+                </td>
                 </tr>
             @empty
                 <tr><td colspan="5">No hay usuarios registrados.</td></tr>
