@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #222; }
+.barra { display: flex; align-items: center; gap: 1rem; padding: .75rem 1.5rem; background: #1f3a5f; color: #fff; }
+.barra .marca { color: #fff; font-weight: bold; text-decoration: none; margin-right: auto; }
+.barra button { background: transparent; color: #fff; border: 1px solid #fff; padding: .35rem .8rem; border-radius: 4px; cursor: pointer; }
+.contenido { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.tarjeta { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.login { max-width: 380px; margin: 4rem auto; }
+.login h1 { margin-top: 0; }
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input[type=email], input[type=password], input[type=text], select, textarea { width: 100%; padding: .55rem; margin-top: .3rem; border: 1px solid #bbb; border-radius: 4px; }
+.check { font-weight: normal; }
+button[type=submit] { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.alerta { padding: .75rem 1rem; border-radius: 4px; margin-bottom: 1rem; }
+.alerta.exito { background: #e3f4e6; color: #1e6b2e; }
+.alerta.error { background: #fbe4e4; color: #8a1f1f; }
