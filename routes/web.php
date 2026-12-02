@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InicioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\ConfiguracionController;
 
 
 // Solo visitantes sin sesión
@@ -21,4 +22,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('usuarios', UsuarioController::class)
     ->except('show')
     ->middleware('rol:admin');
+
+    // Solo el admin cambia la configuración
+    Route::middleware('rol:admin')->group(function () {
+    Route::get('/configuracion', [ConfiguracionController::class, 'edit'])->name('configuracion.edit');
+    Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
+});
 });
