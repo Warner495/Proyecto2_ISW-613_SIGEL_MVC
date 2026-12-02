@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('titulo', 'SIGEL')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 <body>
     @auth
         <nav class="barra">
             <a href="{{ route('inicio') }}" class="marca">SIGEL</a>
+            @if (auth()->user()->tieneRol('admin'))
+                <a href="{{ route('usuarios.index') }}" class="enlace">Usuarios</a>
+            @endif
             <span class="usuario">{{ auth()->user()->nombre }} ({{ auth()->user()->rol->nombre }})</span>
             {{-- Logout por POST con @csrf: un enlace GET permitiría cerrar sesión desde otro sitio --}}
             <form method="POST" action="{{ route('logout') }}">

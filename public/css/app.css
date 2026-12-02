@@ -14,3 +14,19 @@ button[type=submit] { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #1
 .alerta { padding: .75rem 1rem; border-radius: 4px; margin-bottom: 1rem; }
 .alerta.exito { background: #e3f4e6; color: #1e6b2e; }
 .alerta.error { background: #fbe4e4; color: #8a1f1f; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; }
+.boton { background: #1f3a5f; color: #fff; padding: .5rem 1rem; border-radius: 4px; text-decoration: none; }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; margin: 1rem 0; }
+.tabla th, .tabla td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+.tabla th { background: #eef1f5; }
+.barra .enlace { color: #fff; text-decoration: none; }
+.formulario { max-width: 520px; }
+.error-campo { display: block; color: #b42318; font-size: .875rem; margin-top: .25rem; }
+small { color: #666; }
+.acciones { display: flex; gap: .75rem; align-items: center; }
+.acciones form { margin: 0; }
+.enlace-peligro { background: none; border: 0; padding: 0; color: #b42318; cursor: pointer; font: inherit; text-decoration: underline; }
+/* Más específicas que button[type=submit] para que no hereden el estilo del botón principal */
+.acciones button.enlace-peligro { background: none; color: #b42318; padding: 0; margin: 0; }
+.barra form button { margin-top: 0; }
+.acciones a { color: #1f3a5f; }
