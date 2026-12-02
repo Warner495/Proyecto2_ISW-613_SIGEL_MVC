@@ -20,7 +20,7 @@ button[type=submit] { margin-top: 1.25rem; padding: .6rem 1.2rem; background: #1
 .tabla th, .tabla td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; }
 .tabla th { background: #eef1f5; }
 .barra .enlace { color: #fff; text-decoration: none; }
-.formulario { max-width: 520px; }
+.formulario { max-width: 520px; margin: 0 auto; }
 .error-campo { display: block; color: #b42318; font-size: .875rem; margin-top: .25rem; }
 small { color: #666; }
 .acciones { display: flex; gap: .75rem; align-items: center; }
@@ -30,3 +30,7 @@ small { color: #666; }
 .acciones button.enlace-peligro { background: none; color: #b42318; padding: 0; margin: 0; }
 .barra form button { margin-top: 0; }
 .acciones a { color: #1f3a5f; }
+.formulario h2 { font-size: 1.1rem; margin: 1.5rem 0 .25rem; }
+input[type=time], input[type=number] { padding: .55rem; margin-top: .3rem; border: 1px solid #bbb; border-radius: 4px; }
+.formulario button[type=submit] { display: block; }
+input[type=number] { width: 120px; }
