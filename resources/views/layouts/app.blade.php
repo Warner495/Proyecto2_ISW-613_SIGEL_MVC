@@ -13,6 +13,7 @@
             <a href="{{ route('inicio') }}" class="marca">SIGEL</a>
             @if (auth()->user()->tieneRol('admin'))
                 <a href="{{ route('usuarios.index') }}" class="enlace">Usuarios</a>
+                <a href="{{ route('categorias.index') }}" class="enlace">Categorías</a>
             @endif
             <span class="usuario">{{ auth()->user()->nombre }} ({{ auth()->user()->rol->nombre }})</span>
             {{-- Logout por POST con @csrf: un enlace GET permitiría cerrar sesión desde otro sitio --}}
