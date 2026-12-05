@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use App\Models\Configuracion;
 use App\Models\Usuario;
 use App\Observers\BitacoraObserver;
+use App\Models\Categoria;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,5 +26,6 @@ class AppServiceProvider extends ServiceProvider
         // Modelos auditados en la bitácora, cada módulo agrega aquí su modelo
         Usuario::observe(BitacoraObserver::class);
         Configuracion::observe(BitacoraObserver::class);
+        Categoria::observe(BitacoraObserver::class);
     }
 }
