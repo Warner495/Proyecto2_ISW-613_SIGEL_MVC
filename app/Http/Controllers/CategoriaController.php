@@ -4,9 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CategoriaRequest;
 use App\Models\Categoria;
+use App\Services\CategoriaService;
 
 class CategoriaController extends Controller
 {
+
+    public function __construct(private CategoriaService $categorias)
+    {
+    }
+
     public function index()
     {
         // withCount agrega equipos_count con una sola consulta (sin N+1)
@@ -27,24 +33,23 @@ class CategoriaController extends Controller
         return redirect()->route('categorias.index')->with('exito', 'Categoría creada.');
     }
 
-    public function edit(string $id)
+    public function edit(categoria $categoria)
     {
-        //
+        return view('categorias.edit', compact('categoria'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(CategoriaRequest $request, Categoria $categoria)
     {
-        //
+        $categoria->update($request->validated());
+
+        return redirect()->route('categorias.index')->with('exito', 'Categoría actualizada.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Categoria $categoria)
     {
-        //
+        $this->categorias->eliminar($categoria);
+
+        return redirect()->route('categorias.index')->with('exito', 'Categoría eliminada.');
     }
+    
 }
