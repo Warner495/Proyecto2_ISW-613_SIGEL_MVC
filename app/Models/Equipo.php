@@ -28,6 +28,11 @@ class Equipo extends Model
         return $this->belongsTo(Categoria::class);
     }
 
+    public function proveedor(): BelongsTo
+    {
+        return $this->belongsTo(Proveedor::class);
+    }
+
     public function imagenes(): HasMany
     {
         return $this->hasMany(EquipoImagen::class);
