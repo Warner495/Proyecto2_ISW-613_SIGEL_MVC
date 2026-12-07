@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ConfiguracionController;
+use App\Http\Controllers\EquipoController;
 
 
 // Solo visitantes sin sesión
@@ -20,8 +21,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     // Solo el admin gestiona categorías
     Route::resource('categorias', CategoriaController::class)
-    ->except('show')
-    ->middleware('rol:admin');
+        ->except('show')
+        ->middleware('rol:admin');
+    // Admin y operador consultan equipos; solo el admin los gestiona
+    Route::resource('equipos', EquipoController::class)
+        ->only(['index'])
+        ->middleware('rol:admin,operador');
+    Route::resource('equipos', EquipoController::class)
+        ->except(['index', 'show'])
+        ->middleware('rol:admin');
     
     // Solo el admin gestiona usuarios
     Route::resource('usuarios', UsuarioController::class)
