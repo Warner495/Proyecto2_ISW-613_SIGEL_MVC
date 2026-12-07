@@ -11,6 +11,9 @@
     @auth
         <nav class="barra">
             <a href="{{ route('inicio') }}" class="marca">SIGEL</a>
+        @if (auth()->user()->tieneRol('admin', 'operador'))
+            <a href="{{ route('equipos.index') }}" class="enlace">Equipos</a>
+        @endif
             @if (auth()->user()->tieneRol('admin'))
                 <a href="{{ route('usuarios.index') }}" class="enlace">Usuarios</a>
                 <a href="{{ route('configuracion.edit') }}" class="enlace">Configuración</a>

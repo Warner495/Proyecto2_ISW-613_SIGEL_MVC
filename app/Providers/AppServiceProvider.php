@@ -7,6 +7,7 @@ use App\Models\Configuracion;
 use App\Models\Usuario;
 use App\Observers\BitacoraObserver;
 use App\Models\Categoria;
+use App\Models\Equipo;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,5 +28,6 @@ class AppServiceProvider extends ServiceProvider
         Usuario::observe(BitacoraObserver::class);
         Configuracion::observe(BitacoraObserver::class);
         Categoria::observe(BitacoraObserver::class);
+        Equipo::observe(BitacoraObserver::class);
     }
 }
