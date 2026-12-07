@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProveedorRequest;
 use App\Models\Proveedor;
+use App\Services\ProveedorService;
 
 class ProveedorController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct(private ProveedorService $proveedorService)
+    {
+    }
+    
     public function index()
     {
         $proveedores = Proveedor::withCount('equipos')->orderBy('nombre')->paginate(10);
@@ -29,24 +31,22 @@ class ProveedorController extends Controller
         return redirect()->route('proveedores.index')->with('exito', 'Proveedor creado.');
     }
 
-    public function edit(string $id)
+    public function edit(Proveedor $proveedor)
     {
-        //
+        return view('proveedores.edit', compact('proveedor'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(ProveedorRequest $request, string $id)
+    public function update(ProveedorRequest $request, Proveedor $proveedor)
     {
-        //
+        $proveedor->update($request->validated());
+
+        return redirect()->route('proveedores.index')->with('exito', 'Proveedor actualizado.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Proveedor $proveedor)
     {
-        //
+        $this->proveedorService->eliminar($proveedor);
+
+        return redirect()->route('proveedores.index')->with('exito', 'Proveedor eliminado.');
     }
 }
