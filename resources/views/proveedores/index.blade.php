@@ -8,6 +8,10 @@
         <a href="{{ route('proveedores.create') }}" class="boton">Nuevo proveedor</a>
     </div>
 
+    @if ($errors->any())
+    <div class="alerta error">{{ $errors->first() }}</div>
+    @endif
+
     <table class="tabla">
         <thead>
             <tr>
@@ -16,6 +20,7 @@
                 <th>Teléfono</th>
                 <th>Correo</th>
                 <th>Equipos</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -26,9 +31,17 @@
                     <td>{{ $proveedor->telefono ?? '—' }}</td>
                     <td>{{ $proveedor->correo ?? '—' }}</td>
                     <td>{{ $proveedor->equipos_count }}</td>
+                    <td class="acciones">
+                        <a href="{{ route('proveedores.edit', $proveedor) }}">Editar</a>
+                        <form method="POST" action="{{ route('proveedores.destroy', $proveedor) }}" data-confirmar="¿Eliminar el proveedor {{ $proveedor->nombre }}?">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="enlace-peligro">Eliminar</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
-                <tr><td colspan="5">No hay proveedores registrados.</td></tr>
+                <tr><td colspan="6">No hay proveedores registrados.</td></tr>
             @endforelse
         </tbody>
     </table>
