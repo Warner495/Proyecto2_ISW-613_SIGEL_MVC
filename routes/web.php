@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ConfiguracionController;
+use App\Http\Controllers\ProveedorController;
 
 
 // Solo visitantes sin sesión
@@ -18,17 +19,20 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [InicioController::class, 'index'])->name('inicio');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-    // Solo el admin gestiona categorías
+
     Route::resource('categorias', CategoriaController::class)
     ->except('show')
     ->middleware('rol:admin');
+
+    Route::resource('proveedores', ProveedorController::class)
+        ->except('show')
+        ->parameters(['proveedores' => 'proveedor'])
+        ->middleware('rol:admin');
     
-    // Solo el admin gestiona usuarios
     Route::resource('usuarios', UsuarioController::class)
     ->except('show')
     ->middleware('rol:admin');
 
-    // Solo el admin cambia la configuración
     Route::middleware('rol:admin')->group(function () {
     Route::get('/configuracion', [ConfiguracionController::class, 'edit'])->name('configuracion.edit');
     Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
