@@ -18,6 +18,7 @@
                 <a href="{{ route('usuarios.index') }}" class="enlace">Usuarios</a>
                 <a href="{{ route('configuracion.edit') }}" class="enlace">Configuración</a>
                 <a href="{{ route('categorias.index') }}" class="enlace">Categorías</a>
+                <a href="{{ route('proveedores.index') }}" class="enlace">Proveedores</a>
             @endif
             <span class="usuario">{{ auth()->user()->nombre }} ({{ auth()->user()->rol->nombre }})</span>
             {{-- Logout por POST con @csrf: un enlace GET permitiría cerrar sesión desde otro sitio --}}
