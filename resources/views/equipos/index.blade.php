@@ -23,6 +23,7 @@
                 <th>Categoría</th>
                 <th>Proveedor</th>
                 <th>Estado</th>
+                <th>Imágenes</th>
                 @if (auth()->user()->tieneRol('admin'))
                     <th>Acciones</th>
                 @endif
@@ -36,19 +37,20 @@
                     <td>{{ $equipo->categoria->nombre }}</td>
                     <td>{{ $equipo->proveedor->nombre ?? '—' }}</td>
                     <td>{{ ucfirst($equipo->estado) }}</td>
+                    <td><a href="{{ route('equipos.imagenes.index', $equipo) }}">Ver</a></td>
                     @if (auth()->user()->tieneRol('admin'))
-                <td class="acciones">
-                    <a href="{{ route('equipos.edit', $equipo) }}">Editar</a>
-                    <form method="POST" action="{{ route('equipos.destroy', $equipo) }}" data-confirmar="¿Eliminar el equipo {{ $equipo->codigo }}?">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="enlace-peligro">Eliminar</button>
-                    </form>
-                </td>
+                    <td class="acciones">
+                        <a href="{{ route('equipos.edit', $equipo) }}">Editar</a>
+                        <form method="POST" action="{{ route('equipos.destroy', $equipo) }}" data-confirmar="¿Eliminar el equipo {{ $equipo->codigo }}?">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="enlace-peligro">Eliminar</button>
+                        </form>
+                    </td>
             @endif
                 </tr>
             @empty
-                <tr><td colspan="6">No hay equipos registrados.</td></tr>
+                <tr><td colspan="7">No hay equipos registrados.</td></tr>
             @endforelse
         </tbody>
     </table>
