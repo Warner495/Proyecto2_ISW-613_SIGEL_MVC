@@ -19,6 +19,7 @@
                 <th>Inicio</th>
                 <th>Fin</th>
                 <th>Estado</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -35,9 +36,10 @@
                             <strong class="vencido">(vencido)</strong>
                         @endif
                     </td>
+                    <td><a href="{{ route('prestamos.show', $prestamo) }}">Ver</a></td>
                 </tr>
             @empty
-                <tr><td colspan="6">No hay préstamos registrados.</td></tr>
+                <tr><td colspan="7">No hay préstamos registrados.</td></tr>
             @endforelse
         </tbody>
     </table>
