@@ -9,6 +9,7 @@ use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EquipoImagenController;
+use App\Http\Controllers\PrestamoController;
 
 // Solo visitantes sin sesión
 Route::middleware('guest')->group(function () {
@@ -34,7 +35,7 @@ Route::middleware('auth')->group(function () {
         ->except(['index', 'show'])
         ->middleware('rol:admin');
 
-            // Imágenes de equipos: admin y operador las ven; solo el admin las sube
+    // Imágenes de equipos: admin y operador las ven; solo el admin las sube
     Route::middleware('rol:admin,operador')->group(function () {
         Route::get('/equipos/{equipo}/imagenes', [EquipoImagenController::class, 'index'])->name('equipos.imagenes.index');
         Route::get('/imagenes/{imagen}', [EquipoImagenController::class, 'mostrar'])->name('imagenes.mostrar');
@@ -59,4 +60,20 @@ Route::middleware('auth')->group(function () {
         Route::get('/configuracion', [ConfiguracionController::class, 'edit'])->name('configuracion.edit');
         Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
     });
+
+    // Solo el operador registra préstamos
+    Route::resource('prestamos', PrestamoController::class)
+        ->only(['create', 'store'])
+        ->middleware('rol:operador');
+
+    // Admin y operador consultan préstamos
+    Route::resource('prestamos', PrestamoController::class)
+        ->only(['index', 'show'])
+        ->middleware('rol:admin,operador');
+
+    // Transiciones de estado: solo el operador, por PATCH (cambian datos)
+    Route::patch('/prestamos/{prestamo}/{accion}', [PrestamoController::class, 'cambiarEstado'])
+        ->whereIn('accion', ['aprobar', 'entregar', 'devolver', 'cancelar'])
+        ->name('prestamos.estado')
+        ->middleware('rol:operador');
 });
