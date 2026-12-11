@@ -44,6 +44,10 @@ Route::middleware('auth')->group(function () {
         ->name('equipos.imagenes.store')
         ->middleware('rol:admin');
 
+    Route::delete('/imagenes/{imagen}', [EquipoImagenController::class, 'destroy'])
+        ->name('imagenes.destroy')
+        ->middleware('rol:admin');
+
     // Solo el admin gestiona proveedores
     Route::resource('proveedores', ProveedorController::class)
         ->except('show')

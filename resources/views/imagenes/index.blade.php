@@ -14,6 +14,15 @@
             <figure>
                 {{-- La imagen pasa por el controlador: no hay URL pública del archivo --}}
                 <img src="{{ route('imagenes.mostrar', $imagen) }}" alt="Imagen de {{ $equipo->codigo }}">
+                @if (auth()->user()->tieneRol('admin'))
+                    <div class="acciones">
+                        <form method="POST" action="{{ route('imagenes.destroy', $imagen) }}" data-confirmar="¿Eliminar esta imagen?">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="enlace-peligro">Eliminar</button>
+                        </form>
+                    </div>
+                @endif
             </figure>
         @empty
             <p>Este equipo no tiene imágenes.</p>

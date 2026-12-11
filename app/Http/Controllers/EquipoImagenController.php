@@ -36,5 +36,13 @@ class EquipoImagenController extends Controller
             'Content-Type' => $imagen->mime,
             'X-Content-Type-Options' => 'nosniff', // el navegador no adivina otro tipo
         ]);
-}
+    }
+
+        public function destroy(EquipoImagen $imagen)
+    {
+        $equipoId = $imagen->equipo_id; // se guarda antes de borrar para poder volver a la galería
+        $this->imagenService->eliminar($imagen);
+
+        return redirect()->route('equipos.imagenes.index', $equipoId)->with('exito', 'Imagen eliminada.');
+    }
 }

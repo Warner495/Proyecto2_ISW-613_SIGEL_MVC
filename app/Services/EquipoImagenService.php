@@ -6,6 +6,7 @@ use App\Models\Equipo;
 use App\Models\EquipoImagen;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Storage;
 
 class EquipoImagenService
 {
@@ -27,5 +28,13 @@ class EquipoImagenService
         $equipo->imagenes()->save($imagen);
 
         return $imagen;
+    }
+
+        // Primero el registro y después el archivo, si falla la BD el archivo no se pierde
+    public function eliminar(EquipoImagen $imagen): void
+    {
+        $ruta = $imagen->archivo;
+        $imagen->delete();
+        Storage::disk('local')->delete($ruta);
     }
 }
