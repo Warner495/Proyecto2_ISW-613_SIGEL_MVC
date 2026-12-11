@@ -52,11 +52,19 @@ Route::middleware('auth')->group(function () {
         Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
     });
 
-    // Admin y operador consultan préstamos; solo el operador los registra
-    Route::resource('prestamos', PrestamoController::class)
-        ->only(['index'])
-        ->middleware('rol:admin,operador');
+        // Solo el operador registra préstamos
     Route::resource('prestamos', PrestamoController::class)
         ->only(['create', 'store'])
         ->middleware('rol:operador');
+
+    // Admin y operador consultan préstamos
+    Route::resource('prestamos', PrestamoController::class)
+        ->only(['index', 'show'])
+        ->middleware('rol:admin,operador');
+
+    // Transiciones de estado: solo el operador, por PATCH (cambian datos)
+    Route::patch('/prestamos/{prestamo}/{accion}', [PrestamoController::class, 'cambiarEstado'])
+        ->whereIn('accion', ['aprobar', 'entregar', 'devolver', 'cancelar'])
+        ->name('prestamos.estado')
+        ->middleware('rol:operador');  
 });

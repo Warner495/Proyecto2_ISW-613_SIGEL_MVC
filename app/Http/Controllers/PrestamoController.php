@@ -37,4 +37,18 @@ class PrestamoController extends Controller
 
         return redirect()->route('prestamos.index')->with('exito', "Préstamo #{$prestamo->id} registrado.");
     }
+    public function show(Prestamo $prestamo)
+    {
+        $prestamo->load('usuario', 'operador', 'equipos.categoria');
+        $acciones = $this->prestamoService->accionesDisponibles($prestamo);
+
+        return view('prestamos.show', compact('prestamo', 'acciones'));
+    }
+
+    public function cambiarEstado(Prestamo $prestamo, string $accion)
+    {
+        $this->prestamoService->cambiarEstado($prestamo, $accion);
+
+        return redirect()->route('prestamos.show', $prestamo)->with('exito', 'Estado actualizado.');
+    }
 }
