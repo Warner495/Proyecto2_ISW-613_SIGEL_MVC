@@ -34,3 +34,17 @@ small { color: #666; }
 input[type=time], input[type=number] { padding: .55rem; margin-top: .3rem; border: 1px solid #bbb; border-radius: 4px; }
 .formulario button[type=submit] { display: block; }
 input[type=number] { width: 120px; }
+.filtros { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; margin: 1rem 0; }
+.filtros label { margin-top: 0; }
+.filtros button { margin-top: 0; }
+.solo-imprimir { display: none; }
+/* Mismo estilo que el botón Filtrar */
+.filtros button[type=button] { background: #1f3a5f; color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: 4px; cursor: pointer; }
+
+/* Al imprimir: sin menú, filtros ni botones; solo el reporte */
+@media print {
+    .barra, .no-imprimir { display: none !important; }
+    .solo-imprimir { display: block; }
+    body { background: #fff; color: #000; }
+    .tabla th { background: #eee; }
+}
