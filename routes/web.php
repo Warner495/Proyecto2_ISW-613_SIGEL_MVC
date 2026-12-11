@@ -8,6 +8,7 @@ use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReporteController;
 
 // Solo visitantes sin sesión
 Route::middleware('guest')->group(function () {
@@ -48,5 +49,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:admin')->group(function () {
         Route::get('/configuracion', [ConfiguracionController::class, 'edit'])->name('configuracion.edit');
         Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
+    });
+
+    // Reportes: solo el admin
+    Route::middleware('rol:admin')->prefix('reportes')->name('reportes.')->group(function () {
+        Route::get('/', [ReporteController::class, 'index'])->name('index');
+        Route::get('/uso', [ReporteController::class, 'uso'])->name('uso');
     });
 });
