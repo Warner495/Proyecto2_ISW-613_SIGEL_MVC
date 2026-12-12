@@ -37,3 +37,10 @@ input[type=number] { width: 120px; }
 .lista-check { max-height: 220px; overflow-y: auto; border: 1px solid #ddd; padding: .5rem; border-radius: 4px; margin-top: .3rem; }
 .lista-check .check { margin-top: .35rem; }
 .vencido { color: #b42318; }
+.navegacion-semana { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+.calendario th, .calendario td { text-align: center; }
+.calendario td:first-child { text-align: left; }
+.calendario .libre { background: rgba(30, 107, 46, .15); }
+.calendario .ocupado { background: rgba(180, 35, 24, .15); }
+.calendario .no-disponible { background: rgba(120, 120, 120, .2); }
+.calendario .hoy { outline: 2px solid #1f3a5f; }

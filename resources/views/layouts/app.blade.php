@@ -14,6 +14,7 @@
         @if (auth()->user()->tieneRol('admin', 'operador'))
             <a href="{{ route('equipos.index') }}" class="enlace">Equipos</a>
             <a href="{{ route('prestamos.index') }}" class="enlace">Préstamos</a>
+            <a href="{{ route('calendario') }}" class="enlace">Calendario</a>
         @endif
         
             @if (auth()->user()->tieneRol('admin'))
