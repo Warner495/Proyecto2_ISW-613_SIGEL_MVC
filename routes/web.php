@@ -10,6 +10,7 @@ use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PrestamoController;
+use App\Http\Controllers\ReporteController;
 
 // Solo visitantes sin sesión
 Route::middleware('guest')->group(function () {
@@ -43,7 +44,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/equipos/{equipo}/imagenes', [EquipoImagenController::class, 'store'])
         ->name('equipos.imagenes.store')
         ->middleware('rol:admin');
-
     Route::delete('/imagenes/{imagen}', [EquipoImagenController::class, 'destroy'])
         ->name('imagenes.destroy')
         ->middleware('rol:admin');
@@ -80,4 +80,13 @@ Route::middleware('auth')->group(function () {
         ->whereIn('accion', ['aprobar', 'entregar', 'devolver', 'cancelar'])
         ->name('prestamos.estado')
         ->middleware('rol:operador');
+
+    // Reportes: solo el admin
+    Route::middleware('rol:admin')->prefix('reportes')->name('reportes.')->group(function () {
+        Route::get('/', [ReporteController::class, 'index'])->name('index');
+        Route::get('/uso', [ReporteController::class, 'uso'])->name('uso');
+        Route::get('/uso/csv', [ReporteController::class, 'usoCsv'])->name('uso.csv');
+        Route::get('/reservas', [ReporteController::class, 'reservas'])->name('reservas');
+        Route::get('/reservas/csv', [ReporteController::class, 'reservasCsv'])->name('reservas.csv');
+    });
 });
