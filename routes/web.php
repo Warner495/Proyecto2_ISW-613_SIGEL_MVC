@@ -72,5 +72,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:admin')->prefix('reportes')->name('reportes.')->group(function () {
         Route::get('/', [ReporteController::class, 'index'])->name('index');
         Route::get('/uso', [ReporteController::class, 'uso'])->name('uso');
+        Route::get('/uso/csv', [ReporteController::class, 'usoCsv'])->name('uso.csv');
+        Route::get('/reservas', [ReporteController::class, 'reservas'])->name('reservas');
+        Route::get('/reservas/csv', [ReporteController::class, 'reservasCsv'])->name('reservas.csv');
     });
 });
