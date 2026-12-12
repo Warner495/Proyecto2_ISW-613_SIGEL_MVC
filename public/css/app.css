@@ -41,6 +41,10 @@ input[type=number] { width: 120px; }
 /* Mismo estilo que el botón Filtrar */
 .filtros button[type=button] { background: #1f3a5f; color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: 4px; cursor: pointer; }
 
+.lista-check { max-height: 220px; overflow-y: auto; border: 1px solid #ddd; padding: .5rem; border-radius: 4px; margin-top: .3rem; }
+.lista-check .check { margin-top: .35rem; }
+.vencido { color: #b42318; }
+
 /* Al imprimir: sin menú, filtros ni botones; solo el reporte */
 @media print {
     .barra, .no-imprimir { display: none !important; }
