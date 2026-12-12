@@ -8,6 +8,7 @@ use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\ReporteController;
 
@@ -33,6 +34,18 @@ Route::middleware('auth')->group(function () {
         ->middleware('rol:admin,operador');
     Route::resource('equipos', EquipoController::class)
         ->except(['index', 'show'])
+        ->middleware('rol:admin');
+
+    // Imágenes de equipos: admin y operador las ven; solo el admin las sube
+    Route::middleware('rol:admin,operador')->group(function () {
+        Route::get('/equipos/{equipo}/imagenes', [EquipoImagenController::class, 'index'])->name('equipos.imagenes.index');
+        Route::get('/imagenes/{imagen}', [EquipoImagenController::class, 'mostrar'])->name('imagenes.mostrar');
+    });
+    Route::post('/equipos/{equipo}/imagenes', [EquipoImagenController::class, 'store'])
+        ->name('equipos.imagenes.store')
+        ->middleware('rol:admin');
+    Route::delete('/imagenes/{imagen}', [EquipoImagenController::class, 'destroy'])
+        ->name('imagenes.destroy')
         ->middleware('rol:admin');
 
     // Solo el admin gestiona proveedores
