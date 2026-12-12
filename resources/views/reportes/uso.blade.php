@@ -20,6 +20,7 @@
         <label>Hasta <input type="date" name="hasta" value="{{ $hasta }}"></label>
         <button type="submit">Filtrar</button>
         <button type="button" data-imprimir>Imprimir</button>
+        <a href="{{ route('reportes.uso.csv', ['desde' => $desde, 'hasta' => $hasta]) }}" class="boton">Exportar CSV</a>
     </form>
 
     <table class="tabla">
