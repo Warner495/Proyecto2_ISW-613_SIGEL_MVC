@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ReporteRequest extends FormRequest
 {
@@ -17,6 +18,7 @@ class ReporteRequest extends FormRequest
         return [
             'desde' => ['nullable', 'date'],
             'hasta' => ['nullable', 'date', 'after_or_equal:desde'],
+            'usuario_id' => ['nullable', 'integer', Rule::exists('usuarios', 'id')],
         ];
     }
 
@@ -26,6 +28,7 @@ class ReporteRequest extends FormRequest
             'desde.date' => 'La fecha inicial no es válida.',
             'hasta.date' => 'La fecha final no es válida.',
             'hasta.after_or_equal' => 'La fecha final debe ser igual o posterior a la inicial.',
+            'usuario_id.exists' => 'El profesor seleccionado no es válido.',
         ];
     }
 
@@ -38,5 +41,11 @@ class ReporteRequest extends FormRequest
     public function hasta(): string
     {
         return $this->input('hasta') ?: now()->toDateString();
+    }
+
+        // Profesor opcional: vacío = todos
+    public function usuarioId(): ?int
+    {
+        return $this->filled('usuario_id') ? (int) $this->input('usuario_id') : null;
     }
 }
