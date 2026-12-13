@@ -6,6 +6,7 @@ use App\Models\Equipo;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use App\Models\Categoria;
 
 class CalendarioService
 {
@@ -28,7 +29,7 @@ class CalendarioService
     }
 
     // Matriz equipo × día: cada celda tiene el préstamo activo de ese día, o null si está libre
-    public function matriz(Carbon $lunes): Collection
+    public function matriz(Carbon $lunes, ?int $categoriaId = null): Collection
     {
         $viernes = $lunes->copy()->addDays(4)->endOfDay();
 
@@ -38,6 +39,7 @@ class CalendarioService
                 ->where('fecha_fin', '>=', $lunes)
                 ->with('usuario:id,nombre')])
             ->where('estado', '!=', 'baja')
+            ->when($categoriaId, fn ($q, $id) => $q->where('categoria_id', $id))
             ->orderBy('codigo')
             ->get();
 
@@ -47,5 +49,11 @@ class CalendarioService
                 fn ($p) => $p->fecha_inicio->lte($dia->copy()->endOfDay()) && $p->fecha_fin->gte($dia)
             ), $this->dias($lunes)),
         ]);
+    }
+    
+        // Opciones del filtro
+    public function categorias(): Collection
+    {
+        return Categoria::orderBy('nombre')->get(['id', 'nombre']);
     }
 }
