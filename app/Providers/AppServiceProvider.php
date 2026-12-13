@@ -10,6 +10,7 @@ use App\Models\Categoria;
 use App\Models\Equipo;
 use App\Models\Proveedor;
 use App\Models\Prestamo;
+use App\Models\EquipoImagen;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
         Categoria::observe(BitacoraObserver::class);
         Equipo::observe(BitacoraObserver::class);
         Proveedor::observe(BitacoraObserver::class);
+        EquipoImagen::observe(BitacoraObserver::class);
         Prestamo::observe(BitacoraObserver::class);
     }
 }
