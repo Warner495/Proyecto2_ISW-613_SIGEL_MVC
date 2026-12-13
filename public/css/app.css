@@ -64,3 +64,4 @@ input[type=number] { width: 120px; }
 }
 .tarjeta + .tarjeta { margin-top: 1rem; }
 .filtros select { width: auto; }
+.calendario .libre a { font-weight: 600; }
