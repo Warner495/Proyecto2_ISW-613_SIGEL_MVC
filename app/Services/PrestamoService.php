@@ -77,6 +77,18 @@ class PrestamoService
         return array_keys(array_filter(self::TRANSICIONES, fn ($t) => in_array($prestamo->estado, $t['desde'], true)));
     }
 
+    // Desde el calendario: el día elegido, de la hora de apertura a la de cierre (Regla 5)
+    public function fechasSugeridas(?string $fecha): array
+    {
+        if (! $fecha || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) {
+            return [null, null];
+        }
+
+        $horario = $this->horario->horario();
+
+        return ["{$fecha}T{$horario['inicio']}", "{$fecha}T{$horario['fin']}"];
+    }
+
     public function cambiarEstado(Prestamo $prestamo, string $accion): Prestamo
     {
         $transicion = self::TRANSICIONES[$accion] ?? $this->fallar('estado', 'Acción no válida.');

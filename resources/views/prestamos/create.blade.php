@@ -24,7 +24,7 @@
             <div class="lista-check">
                 @forelse ($equipos as $equipo)
                     <label class="check">
-                        <input type="checkbox" name="equipos[]" value="{{ $equipo->id }}" @checked(in_array($equipo->id, old('equipos', [])))>
+                        <input type="checkbox" name="equipos[]" value="{{ $equipo->id }}" @checked(in_array($equipo->id, old('equipos', $equipoId ? [$equipoId] : [])))>
                         {{ $equipo->codigo }} · {{ $equipo->nombre }} <small>({{ $equipo->categoria->nombre }}, máx. {{ $equipo->categoria->dias_max_prestamo }} días)</small>
                     </label>
                 @empty
@@ -35,11 +35,11 @@
             @error('equipos.*') <span class="error-campo">{{ $message }}</span> @enderror
 
             <label for="fecha_inicio">Inicio</label>
-            <input type="datetime-local" id="fecha_inicio" name="fecha_inicio" value="{{ old('fecha_inicio') }}" required>
+            <input type="datetime-local" id="fecha_inicio" name="fecha_inicio" value="{{ old('fecha_inicio', $fechaInicio) }}" required>
             @error('fecha_inicio') <span class="error-campo">{{ $message }}</span> @enderror
 
             <label for="fecha_fin">Fin (devolución)</label>
-            <input type="datetime-local" id="fecha_fin" name="fecha_fin" value="{{ old('fecha_fin') }}" required>
+            <input type="datetime-local" id="fecha_fin" name="fecha_fin" value="{{ old('fecha_fin', $fechaFin) }}" required>
             @error('fecha_fin') <span class="error-campo">{{ $message }}</span> @enderror
 
             <label for="observaciones">Observaciones</label>

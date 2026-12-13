@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\CalendarioController;
 
 // Solo visitantes sin sesión
 Route::middleware('guest')->group(function () {
@@ -80,6 +81,11 @@ Route::middleware('auth')->group(function () {
         ->whereIn('accion', ['aprobar', 'entregar', 'devolver', 'cancelar'])
         ->name('prestamos.estado')
         ->middleware('rol:operador');
+
+    // Calendario: todos los roles con sesión; la semana va en la ruta
+    Route::get('/calendario/{semana?}', [CalendarioController::class, 'index'])
+        ->where('semana', '\d{4}-\d{2}-\d{2}')
+        ->name('calendario');
 
     // Reportes: solo el admin
     Route::middleware('rol:admin')->prefix('reportes')->name('reportes.')->group(function () {
