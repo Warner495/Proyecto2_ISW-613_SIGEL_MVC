@@ -5,9 +5,9 @@
 @section('contenido')
     <div class="encabezado">
         <h1>Préstamos</h1>
-        @if (auth()->user()->tieneRol('operador'))
+        @can('create', App\Models\Prestamo::class)
             <a href="{{ route('prestamos.create') }}" class="boton">Nuevo préstamo</a>
-        @endif
+        @endcan
     </div>
 
     <table class="tabla">

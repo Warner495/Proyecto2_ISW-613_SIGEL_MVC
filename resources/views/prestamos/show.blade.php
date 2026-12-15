@@ -46,8 +46,8 @@
             </tbody>
         </table>
 
-        {{-- Solo el operador ve botones; las acciones vienen calculadas del servicio --}}
-        @if (auth()->user()->tieneRol('operador') && count($acciones) > 0)
+        {{-- La Policy decide si ve botones; las acciones posibles vienen del servicio --}}
+        @if (auth()->user()->can('cambiarEstado', $prestamo) && count($acciones) > 0)
             <div class="acciones">
                 @foreach ($acciones as $accion)
                     <form method="POST" action="{{ route('prestamos.estado', [$prestamo, $accion]) }}" data-confirmar="¿{{ ucfirst($accion) }} el préstamo #{{ $prestamo->id }}?">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CalendarioRequest;
 use App\Models\Rol;
 use App\Services\CalendarioService;
+use App\Models\Prestamo;
 
 class CalendarioController extends Controller
 {
@@ -24,7 +25,7 @@ class CalendarioController extends Controller
             'filas' => $this->calendario->matriz($lunes, $categoriaId),
             'categorias' => $this->calendario->categorias(),
             'categoriaId' => $categoriaId,
-            'puedeSolicitar' => $request->user()->tieneRol(Rol::OPERADOR), // solo el operador registra préstamos
+            'puedeSolicitar' => $request->user()->can('create', Prestamo::class), // lo decide PrestamoPolicy
             'anterior' => $lunes->copy()->subWeek()->toDateString(),
             'siguiente' => $lunes->copy()->addWeek()->toDateString(),
         ]);
