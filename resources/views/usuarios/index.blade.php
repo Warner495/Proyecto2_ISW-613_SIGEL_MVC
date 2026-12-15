@@ -8,6 +8,8 @@
         <a href="{{ route('usuarios.create') }}" class="boton">Nuevo usuario</a>
     </div>
 
+    @include('partials.filas')
+
     @if ($errors->any())
         <div class="alerta error">{{ $errors->first() }}</div>
     @endif
