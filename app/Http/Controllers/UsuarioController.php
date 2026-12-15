@@ -16,11 +16,11 @@ class UsuarioController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $usuarios = Usuario::with('rol')->orderBy('nombre')-> paginate(10);
+        // Filas por página: validadas por el middleware PreferenciaFilas
+        $usuarios = Usuario::with('rol')->orderBy('nombre')->paginate($request->attributes->get('filas'));
 
-        // with('rol') para evitar N+1: 2 consultas en total, no una por cada usuario
         return view('usuarios.index', compact('usuarios'));
     }
 
