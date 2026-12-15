@@ -12,6 +12,7 @@ use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\CalendarioController;
+use App\Http\Controllers\PreferenciaController;
 
 // Solo visitantes sin sesión
 Route::middleware('guest')->group(function () {
@@ -23,6 +24,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [InicioController::class, 'index'])->name('inicio');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+    // Preferencia de filas por página (cookie)
+    Route::post('/preferencias/filas', [PreferenciaController::class, 'filas'])->name('preferencias.filas');
 
     // Solo el admin gestiona categorías
     Route::resource('categorias', CategoriaController::class)
