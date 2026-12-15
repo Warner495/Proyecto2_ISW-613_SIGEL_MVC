@@ -21,11 +21,16 @@ class Equipo extends Model
     public const ESTADOS = ['disponible', 'mantenimiento', 'baja'];
 
     // estado y version no son asignables: los cambia el servicio
-    protected $fillable = ['categoria_id', 'codigo', 'nombre', 'descripcion'];
+    protected $fillable = ['categoria_id', 'proveedor_id', 'codigo', 'nombre', 'descripcion'];
 
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
+    }
+
+    public function proveedor(): BelongsTo
+    {
+        return $this->belongsTo(Proveedor::class);
     }
 
     public function imagenes(): HasMany

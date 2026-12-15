@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             UsuarioSeeder::class,
             CategoriaSeeder::class,
             EquipoSeeder::class,
+            ProveedorSeeder::class,
             PrestamoSeeder::class,
             ConfiguracionSeeder::class,
         ]);
