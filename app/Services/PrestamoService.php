@@ -14,7 +14,7 @@ use App\Models\Configuracion;
 
 class PrestamoService
 {
-        // Única definición de las transiciones de estado (enunciado 6.2: cada transición en un solo lugar)
+        // Única definición de las transiciones de estado
     private const TRANSICIONES = [
         'aprobar' => ['desde' => ['solicitado'], 'hacia' => 'aprobado'],
         'entregar' => ['desde' => ['aprobado'], 'hacia' => 'entregado'],
@@ -63,15 +63,15 @@ class PrestamoService
                 $this->fallar('equipos', 'Ya están prestados en esas fechas: ' . $ocupados->pluck('codigo')->join(', ') . '.');
             }
 
-            $prestamo = new Prestamo($datos);       // usuario_id, fechas, observaciones
-            $prestamo->operador_id = Auth::id();    // quién registra: nunca viene del formulario
-            $prestamo->save();                      // estado: 'solicitado' por defecto en la BD
+            $prestamo = new Prestamo($datos);       
+            $prestamo->operador_id = Auth::id();    
+            $prestamo->save();                     
             $prestamo->equipos()->attach($equipos->pluck('id'));
 
             return $prestamo;
         });
     }
-    // Acciones posibles según el estado actual (para los botones de la vista)
+    // Acciones posibles según el estado actual
     public function accionesDisponibles(Prestamo $prestamo): array
     {
         return array_keys(array_filter(self::TRANSICIONES, fn ($t) => in_array($prestamo->estado, $t['desde'], true)));
@@ -107,7 +107,7 @@ class PrestamoService
             }
 
             $anterior = $actual->estado;
-            $actual->estado = $transicion['hacia']; // asignación explícita: estado no es fillable
+            $actual->estado = $transicion['hacia']; 
             $actual->save();
 
             if ($accion === 'devolver') {

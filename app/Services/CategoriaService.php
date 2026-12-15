@@ -9,7 +9,7 @@ class CategoriaService
 {
     public function eliminar(Categoria $categoria): void
     {
-        // Igual que en el Proyecto 1: no se elimina una categoría con equipos activos solo se oculta
+        // No se elimina una categoría con equipos activos solo se oculta
         if ($categoria->equipos()->exists()) {
             throw ValidationException::withMessages(['categoria' => 'La categoría tiene equipos registrados.']);
         }

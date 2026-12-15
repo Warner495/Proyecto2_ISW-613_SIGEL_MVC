@@ -24,8 +24,8 @@ class EquipoService
                 throw ValidationException::withMessages(['estado' => 'El equipo tiene préstamos activos; no puede pasar a ' . $datos['estado'] . '.']);
             }
 
-            $actual->fill($datos);                // categoria, proveedor, codigo, nombre, descripcion
-            $actual->estado = $datos['estado'];   // asignación explícita: no es fillable
+            $actual->fill($datos);                
+            $actual->estado = $datos['estado'];   
             $actual->version++;
             $actual->save();
         });
